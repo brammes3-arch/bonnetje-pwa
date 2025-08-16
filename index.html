@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonnetje - Digitale Kassabon Beheer</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Beheer je digitale kassabonnen eenvoudig met Bonnetje">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Bonnetje">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">📱 Bonnetje</h1>
+                <div class="header-actions">
+                    <button class="pro-badge" id="proStatus">Free</button>
+                    <button class="menu-button" id="menuButton">☰</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav" id="appNav">
+            <ul class="nav-list">
+                <li><a href="#home" class="nav-link active" data-section="home">🏠 Home</a></li>
+                <li><a href="#receipts" class="nav-link" data-section="receipts">🧾 Bonnetjes</a></li>
+                <li><a href="#templates" class="nav-link" data-section="templates">🎨 Templates</a></li>
+                <li><a href="#settings" class="nav-link" data-section="settings">⚙️ Instellingen</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Home Section -->
+            <section id="home" class="app-section active">
+                <div class="welcome-card">
+                    <h2>Welkom bij Bonnetje</h2>
+                    <p>Beheer je digitale kassabonnen eenvoudig en overzichtelijk</p>
+                    <div class="quick-actions">
+                        <button class="action-button primary" onclick="addReceipt()">
+                            ➕ Nieuwe Bon
+                        </button>
+                        <button class="action-button secondary" onclick="showSection('receipts')">
+                            📊 Overzicht
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalReceipts">0</div>
+                        <div class="stat-label">Totaal Bonnetjes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalAmount">€0</div>
+                        <div class="stat-label">Totaal Bedrag</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="thisMonth">0</div>
+                        <div class="stat-label">Deze Maand</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Receipts Section -->
+            <section id="receipts" class="app-section">
+                <div class="section-header">
+                    <h2>Mijn Bonnetjes</h2>
+                    <button class="action-button primary" onclick="addReceipt()">➕ Toevoegen</button>
+                </div>
+                <div class="receipts-list" id="receiptsList">
+                    <div class="empty-state">
+                        <p>Nog geen bonnetjes toegevoegd</p>
+                        <button class="action-button primary" onclick="addReceipt()">Voeg je eerste bon toe</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Templates Section -->
+            <section id="templates" class="app-section">
+                <div class="section-header">
+                    <h2>Templates</h2>
+                    <div class="template-actions">
+                        <button class="action-button secondary" onclick="showImportDialog()">
+                            📥 Import Pro Templates
+                        </button>
+                        <button class="action-button primary" onclick="createTemplate()">➕ Nieuw Template</button>
+                    </div>
+                </div>
+                
+                <div class="templates-grid" id="templatesGrid">
+                    <!-- Default templates -->
+                    <div class="template-card">
+                        <div class="template-preview">🛒</div>
+                        <h3>Boodschappen</h3>
+                        <p>Voor supermarkt aankopen</p>
+                        <button class="template-use-btn" onclick="useTemplate('groceries')">Gebruiken</button>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-preview">⛽</div>
+                        <h3>Tankstation</h3>
+                        <p>Voor brandstof aankopen</p>
+                        <button class="template-use-btn" onclick="useTemplate('fuel')">Gebruiken</button>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-preview">🍕</div>
+                        <h3>Restaurant</h3>
+                        <p>Voor restaurant bezoeken</p>
+                        <button class="template-use-btn" onclick="useTemplate('restaurant')">Gebruiken</button>
+                    </div>
+                </div>
+
+                <!-- Pro Templates Section -->
+                <div class="pro-templates-section" id="proTemplatesSection" style="display: none;">
+                    <h3>Pro Templates</h3>
+                    <div class="pro-templates-grid" id="proTemplatesGrid">
+                        <!-- Pro templates will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="app-section">
+                <div class="section-header">
+                    <h2>Instellingen</h2>
+                </div>
+                
+                <div class="settings-groups">
+                    <div class="settings-group">
+                        <h3>Account</h3>
+                        <div class="setting-item">
+                            <label>Pro Status</label>
+                            <span id="proStatusText">Free versie</span>
+                        </div>
+                        <div class="setting-item">
+                            <button class="action-button primary" onclick="upgradeToPro()">
+                                🚀 Upgrade naar Pro
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3>Data</h3>
+                        <div class="setting-item">
+                            <button class="action-button secondary" onclick="exportData()">
+                                📤 Exporteer Data
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <button class="action-button secondary" onclick="importData()">
+                                📥 Importeer Data
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3>App</h3>
+                        <div class="setting-item">
+                            <label>Versie</label>
+                            <span>1.0.0</span>
+                        </div>
+                        <div class="setting-item">
+                            <button class="action-button secondary" onclick="clearData()">
+                                🗑️ Wis Alle Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Import Dialog -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Import Pro Templates</h3>
+                <button class="modal-close" onclick="closeImportDialog()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Selecteer een Pro Templates JSON bestand om te importeren:</p>
+                <div class="file-input-wrapper">
+                    <input type="file" id="templateFileInput" accept=".json" onchange="handleTemplateImport(event)">
+                    <label for="templateFileInput" class="file-input-label">
+                        📁 Kies Bestand
+                    </label>
+                </div>
+                <div class="import-info">
+                    <p><strong>Let op:</strong> Pro Templates bevatten geavanceerde features en designs die alleen beschikbaar zijn in de Pro versie.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="pwa.js"></script>
+</body>
+</html>
+
